@@ -14,13 +14,13 @@ export const CONTACT = {
 // Página com todos os carros da loja (estoque.html).
 export const INVENTORY_PAGE = '/estoque.html'
 
-// Links com "/" na frente funcionam tanto na home quanto na página de estoque.
+// `section`: rola até a seção da home sem colocar # no endereço.
 export const NAV = [
-  { label: 'Estoque', href: '/#estoque' },
+  { label: 'Estoque', section: 'estoque' },
   { label: 'Inventário', href: INVENTORY_PAGE },
-  { label: 'Elétricos', href: '/#tecnologia' },
-  { label: 'Sobre', href: '/#sobre' },
-  { label: 'Contato', href: '/#contato' },
+  { label: 'Elétricos', section: 'tecnologia' },
+  { label: 'Sobre', section: 'sobre' },
+  { label: 'Contato', section: 'contato' },
 ]
 
 // Vídeo do hero: avança conforme a rolagem, do pátio da loja até o contêiner no porto.

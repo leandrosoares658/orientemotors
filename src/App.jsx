@@ -3,7 +3,7 @@ import './App.css'
 import ScrollHero from './components/ScrollHero'
 import CarCard from './components/CarCard'
 import { Footer, Header, SectionHead, WhatsFloat } from './components/Layout'
-import { pad, useReveal } from './lib'
+import { pad, usePendingSection, useReveal } from './lib'
 import { BRANDS, CONTACT, DIFFERENTIALS, FEATURES, HERO_SCENES, HERO_VIDEO, INVENTORY, INVENTORY_PAGE, STEPS, whatsappLink } from './data'
 
 function BrandLogo({ brand }) {
@@ -285,6 +285,7 @@ function FinalCta() {
 
 export default function App() {
   useReveal()
+  usePendingSection()
   return (
     <div id="top">
       <Header />

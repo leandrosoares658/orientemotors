@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import CarSilhouette from './CarSilhouette'
-import { whatsappLink } from '../data'
+import { INVENTORY_PAGE, whatsappLink } from '../data'
 
 const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v))
 const lerp = (a, b, t) => a + (b - a) * t
@@ -250,7 +250,7 @@ export default function ScrollHero({ scenes, video }) {
                 )}
                 {i === 0 && (
                   <div className="hero-copy__actions">
-                    <a className="btn btn--accent" href="#estoque">
+                    <a className="btn btn--accent" href={INVENTORY_PAGE}>
                       Ver estoque
                     </a>
                     <a className="btn btn--ghost" href={whatsappLink()} target="_blank" rel="noreferrer">
@@ -266,7 +266,7 @@ export default function ScrollHero({ scenes, video }) {
         {hasFinal && (
           <div className="hero-copy hero-copy--final" ref={finalRef}>
             <div className="hero-copy__actions">
-              <a className="btn btn--accent" href="#estoque">
+              <a className="btn btn--accent" href={INVENTORY_PAGE}>
                 Ver estoque
               </a>
               <a className="btn btn--ghost" href={whatsappLink()} target="_blank" rel="noreferrer">

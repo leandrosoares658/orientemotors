@@ -1,15 +1,38 @@
 import { useEffect, useState } from 'react'
 import { CONTACT, INVENTORY_PAGE, NAV, whatsappLink } from '../data'
+import { goToSection } from '../lib'
 
 const YEAR = new Date().getFullYear()
 
 export function Logo() {
   return (
-    <a className="logo" href="/#top" aria-label="Oriente Motors, início">
+    <a className="logo" href="/" aria-label="Oriente Motors, início">
       <span className="logo__mark" aria-hidden="true" />
       <span className="logo__text">
         Oriente <em>Motors</em>
       </span>
+    </a>
+  )
+}
+
+function NavLink({ item, onNavigate }) {
+  if (item.href) {
+    return (
+      <a href={item.href} onClick={onNavigate}>
+        {item.label}
+      </a>
+    )
+  }
+  return (
+    <a
+      href="/"
+      onClick={(e) => {
+        e.preventDefault()
+        onNavigate?.()
+        goToSection(item.section)
+      }}
+    >
+      {item.label}
     </a>
   )
 }
@@ -31,9 +54,7 @@ export function Header() {
         <Logo />
         <nav className="header__nav" aria-label="Navegação principal">
           {NAV.map((item) => (
-            <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
-              {item.label}
-            </a>
+            <NavLink key={item.label} item={item} onNavigate={() => setOpen(false)} />
           ))}
         </nav>
         <a className="btn btn--accent btn--sm header__cta" href={INVENTORY_PAGE}>
@@ -106,9 +127,7 @@ export function Footer() {
         </div>
         <nav aria-label="Rodapé">
           {NAV.map((item) => (
-            <a key={item.href} href={item.href}>
-              {item.label}
-            </a>
+            <NavLink key={item.label} item={item} />
           ))}
         </nav>
         <div className="footer__contact">
