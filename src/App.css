@@ -87,6 +87,19 @@
   background: rgb(244 241 234 / 0.08);
 }
 
+.btn--arrow {
+  gap: 0.85rem;
+}
+
+.btn__arrow {
+  flex: none;
+  transition: transform 0.24s var(--ease-out);
+}
+
+.btn--arrow:hover .btn__arrow {
+  transform: translateX(4px);
+}
+
 .link-arrow {
   display: inline-flex;
   align-items: center;

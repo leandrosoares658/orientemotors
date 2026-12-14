@@ -48,8 +48,11 @@ function Inventory() {
           title={['Novidades que', 'acabaram de chegar.']}
           text="Veículos disponíveis agora na Oriente Motors, com versão, motorização e equipamentos informados de forma clara."
         >
-          <a className="btn btn--accent" href={INVENTORY_PAGE}>
+          <a className="btn btn--accent btn--arrow" href={INVENTORY_PAGE}>
             Ver estoque completo
+            <svg className="btn__arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square" />
+            </svg>
           </a>
         </SectionHead>
 
@@ -128,8 +131,7 @@ function Reasons() {
       <div className="page-shell expertise__grid">
         <div className="expertise__intro">
           <SectionHead
-            eyebrow="Expertise em marcas chinesas"
-            title={['Quem entende', 'de carro chinês.']}
+            title={['Da China', 'para a nossa loja.']}
             text="Da BYD à Leapmotor, conhecemos cada marca a fundo. A Oriente Motors tem acesso exclusivo a veículos atuais, personalização e suporte especializado para as 8 montadoras chinesas com que trabalhamos."
           />
           <ul className="expertise__pillars" data-reveal>
