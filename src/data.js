@@ -11,12 +11,16 @@ export const CONTACT = {
   hours: 'Seg a Sex 9h–19h · Sáb 9h–14h',
 }
 
+// Página com todos os carros da loja (estoque.html).
+export const INVENTORY_PAGE = '/estoque.html'
+
+// Links com "/" na frente funcionam tanto na home quanto na página de estoque.
 export const NAV = [
-  { label: 'Estoque', href: '#estoque' },
-  { label: 'Marcas', href: '#marcas' },
-  { label: 'Elétricos', href: '#tecnologia' },
-  { label: 'Sobre', href: '#sobre' },
-  { label: 'Contato', href: '#contato' },
+  { label: 'Estoque', href: '/#estoque' },
+  { label: 'Inventário', href: INVENTORY_PAGE },
+  { label: 'Elétricos', href: '/#tecnologia' },
+  { label: 'Sobre', href: '/#sobre' },
+  { label: 'Contato', href: '/#contato' },
 ]
 
 // Vídeo do hero: avança conforme a rolagem, do pátio da loja até o contêiner no porto.
@@ -176,12 +180,13 @@ export const INVENTORY = [
   },
 ]
 
-export const REASONS = [
-  { title: 'Especialistas em marcas chinesas', text: 'Cinco anos focados em um só universo. Conhecemos cada modelo, versão e diferença técnica.' },
-  { title: 'Avaliação justa do seu usado', text: 'Seu carro atual entra na negociação com avaliação transparente e na hora.' },
-  { title: 'Financiamento facilitado', text: 'Trabalhamos com os principais bancos para encontrar a parcela que cabe no seu bolso.' },
-  { title: 'Pós-venda de verdade', text: 'Apoio em revisões, garantia e dúvidas muito depois da entrega da chave.' },
-  { title: 'Entrega documentada', text: 'Documentação, emplacamento e transferência resolvidos por uma única equipe.' },
+// Diferenciais da loja (seção de inventário da home).
+export const DIFFERENTIALS = [
+  { title: 'Últimos modelos', text: 'Os lançamentos das marcas chinesas chegam aqui primeiro, sempre 0 km e na versão mais recente.' },
+  { title: 'Preço competitivo', text: 'Compra direta e volume de mercado garantem condições que fazem diferença no seu bolso.' },
+  { title: 'Transporte para o mundo todo', text: 'Entregamos o seu carro onde você estiver, no Brasil ou no exterior, com logística acompanhada.' },
+  { title: 'Documentação eficiente', text: 'Emplacamento, transferência e papéis resolvidos pela nossa equipe, sem fila e sem dor de cabeça.' },
+  { title: 'Modificação e conversão', text: 'Personalizamos e adaptamos o carro ao seu uso: acessórios, acabamentos e conversões sob medida.' },
 ]
 
 export const STEPS = [
