@@ -192,6 +192,9 @@ function Technology() {
             </ul>
             <p className="mono tech__caption">Itens variam conforme marca, modelo e versão</p>
           </div>
+          <a className="link-arrow tech__link" href={INVENTORY_PAGE}>
+            Ver especificações completas
+          </a>
         </div>
       </div>
     </section>

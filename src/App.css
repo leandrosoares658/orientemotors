@@ -1522,6 +1522,12 @@
   color: rgb(244 241 234 / 0.45);
 }
 
+.tech__link {
+  align-self: flex-start;
+  margin-top: clamp(1.5rem, 2.5vw, 2rem);
+  color: var(--ivory);
+}
+
 /* ---------- Steps ---------- */
 .steps {
   display: grid;
