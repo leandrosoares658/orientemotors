@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import ScrollHero from './components/ScrollHero'
 import CarSilhouette from './components/CarSilhouette'
+import CarGallery from './components/CarGallery'
 import {
   BRANDS,
   CONTACT,
@@ -88,17 +89,38 @@ function Header() {
   )
 }
 
-function SectionHead({ eyebrow, title, text, light, children }) {
-  return (
-    <div className={`section-head${light ? ' section-head--light' : ''}`} data-reveal>
+// `split`: título à esquerda; texto e link numa coluna à direita.
+function SectionHead({ eyebrow, title, text, light, split, children }) {
+  const heading = (
+    <>
       <p className="eyebrow">{eyebrow}</p>
       <h2 className="display">
         {title.map((line) => (
           <span key={line}>{line}</span>
         ))}
       </h2>
+    </>
+  )
+  const side = (
+    <>
       {text && <p className="section-head__text">{text}</p>}
       {children}
+    </>
+  )
+  const classes = `section-head${light ? ' section-head--light' : ''}${split ? ' section-head--split' : ''}`
+  return (
+    <div className={classes} data-reveal>
+      {split ? (
+        <>
+          <div className="section-head__main">{heading}</div>
+          <div className="section-head__side">{side}</div>
+        </>
+      ) : (
+        <>
+          {heading}
+          {side}
+        </>
+      )}
     </div>
   )
 }
@@ -139,6 +161,7 @@ function Inventory() {
     <section className="section section--light" id="estoque">
       <div className="page-shell">
         <SectionHead
+          split
           eyebrow="Estoque"
           title={['Novidades que', 'acabaram de chegar.']}
           text="Veículos disponíveis agora na Oriente Motors, com versão, motorização e equipamentos informados de forma clara."
@@ -151,10 +174,16 @@ function Inventory() {
         <div className="inventory-grid">
           {INVENTORY.map((car, i) => (
             <article className="car-card" key={car.model} data-reveal style={{ '--delay': `${(i % 3) * 90}ms` }}>
-              <div className="car-card__media">
-                <span className="car-card__brand">{car.brand}</span>
-                <CarSilhouette type={car.car.type} color={car.car.color} lights={false} />
-              </div>
+              {car.photos?.length ? (
+                <div className="car-card__media car-card__media--photos">
+                  <CarGallery photos={car.photos} name={`${car.brand} ${car.model}`} />
+                </div>
+              ) : (
+                <div className="car-card__media">
+                  <span className="car-card__brand">{car.brand}</span>
+                  <CarSilhouette type={car.car.type} color={car.car.color} lights={false} />
+                </div>
+              )}
               <div className="car-card__body">
                 <p className="mono car-card__meta">
                   {car.year} · {car.body}

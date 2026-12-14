@@ -24,13 +24,6 @@
   color: var(--accent);
 }
 
-.eyebrow::before {
-  content: '';
-  width: 1.75rem;
-  height: 1px;
-  background: currentColor;
-}
-
 .display {
   font-family: var(--font-display);
   font-weight: 600;
@@ -701,6 +694,37 @@
   margin-bottom: clamp(3.5rem, 7vw, 6.5rem);
 }
 
+/* Título à esquerda, texto e link à direita */
+.section-head.section-head--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 1.75rem clamp(2.5rem, 6vw, 7rem);
+  max-width: none;
+}
+
+.section-head__main,
+.section-head__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.75rem;
+}
+
+.section-head__side {
+  padding-bottom: 0.6rem;
+}
+
+@media (max-width: 860px) {
+  .section-head.section-head--split {
+    grid-template-columns: 1fr;
+  }
+
+  .section-head__side {
+    padding-bottom: 0;
+  }
+}
+
 .section-head__text {
   max-width: 40rem;
   font-size: clamp(1.05rem, 1.25vw, 1.25rem);
@@ -758,6 +782,140 @@
 
 .car-card:hover .car-svg {
   transform: translateX(-6%);
+}
+
+/* Card com fotos reais: galeria no lugar da silhueta */
+.car-card__media--photos {
+  display: block;
+  padding: 0;
+  background: #e9edf1;
+}
+
+.gallery,
+.gallery__track {
+  position: absolute;
+  inset: 0;
+}
+
+.gallery__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.gallery__track::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery__photo {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scroll-snap-align: start;
+  user-select: none;
+}
+
+.gallery::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 30%;
+  background: linear-gradient(180deg, transparent, rgb(6 9 13 / 0.45));
+  pointer-events: none;
+}
+
+.gallery__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-top: -1.25rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(248 246 241 / 0.9);
+  color: var(--ink);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    transform 0.3s var(--ease-out),
+    background-color 0.3s;
+}
+
+.gallery__arrow--prev {
+  left: 0.85rem;
+  transform: translateX(-0.4rem);
+}
+
+.gallery__arrow--next {
+  right: 0.85rem;
+  transform: translateX(0.4rem);
+}
+
+.car-card:hover .gallery__arrow,
+.gallery__arrow:focus-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.gallery__arrow:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.gallery__dots {
+  position: absolute;
+  left: 50%;
+  bottom: 0.9rem;
+  z-index: 2;
+  display: flex;
+  gap: 0.4rem;
+  translate: -50% 0;
+}
+
+.gallery__dots button {
+  width: 0.45rem;
+  height: 0.45rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.55);
+  cursor: pointer;
+  transition:
+    width 0.35s var(--ease-out),
+    background-color 0.3s;
+}
+
+.gallery__dots button.is-active {
+  width: 1.4rem;
+  background: #fff;
+}
+
+.gallery__count {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 2;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: rgb(6 9 13 / 0.55);
+  color: #fff;
+  font-size: 0.62rem;
+  backdrop-filter: blur(6px);
+}
+
+@media (hover: none) {
+  .gallery__arrow {
+    display: none;
+  }
 }
 
 .car-card__brand {
